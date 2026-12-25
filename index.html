@@ -339,6 +339,38 @@
       .statement-en{font-size:clamp(34px,11vw,52px);margin-bottom:14px}
       .statement-inline{margin-top:36px}
     }
+    /* 動くイラスト */
+    .hero-media,.statement-media,.statement.mirror .statement-media{display:grid;place-items:end center;container-type:size}
+    .statement-media{width:46%;background:var(--line);clip-path:polygon(0% 0%,100% 0%,100% 100%,14% 100%)}
+    .statement.mirror .statement-media{clip-path:polygon(0% 0%,100% 0%,86% 100%,0% 100%)}
+    .statement.mirror .statement-text{max-width:min(600px,50%)}
+    .mo{position:relative;width:min(92cqw,94cqh * var(--w) / var(--h));aspect-ratio:var(--w) / var(--h);margin-bottom:1cqh}
+    /* トップ：--v は頭の先〜足元の高さ。画像の上下の透明余白（1300px中 各50px）を差し引いて、上下12pxの余白で収める */
+    .hero-media{place-items:start center}
+    .hero-media .mo{--v:calc(min(100cqh,100svh - 73px) - 24px);width:calc(var(--v) * var(--w) / 1200);margin:calc(12px - var(--v) * 50 / 1200) 0 0}
+    .mo-head,.mo .mo-head img,.mo>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+    .mo .mo-blink{opacity:0}
+    .mo.mo-wait{opacity:0;transform:translateY(2%)}
+    .mo.mo-in{opacity:1;transform:none;transition:opacity .9s ease-out,transform .9s ease-out}
+    @media(min-width:981px){
+      /* トップ：文字のかたまり（.hero-block）の1行目の上端〜最終行の下端に、頭の先〜足元を合わせる */
+      .hero-block{position:relative}
+      .hero-media{position:absolute;top:calc(clamp(48px,6vw,84px) * .064);bottom:7px;left:calc(100% + 64px);width:calc(100vw - 100% - 64px - max(28px,calc((100vw - 1180px)/2)));margin:0;overflow:visible}
+      .hero-media .mo{--v:100cqh;margin-top:calc(var(--v) * -50 / 1200)}
+      .statement-media .mo{margin-left:10cqw}
+      .statement.mirror .statement-media .mo{margin-left:0;margin-right:10cqw}
+      /* 4か所の人物の大きさを統一：--hd は頭の幅、--u は原寸での頭の幅、--foot は足元の余白（画像下端の透明余白50pxを差し引く。見出しが2行になり枠が高くなる広い画面では80pxまで広げる） */
+      .statement-media .mo{--u:380;--hd:min(166px,28cqw);--foot:clamp(40px,100cqh - 649px,80px);width:calc(var(--hd) * var(--w) / var(--u));margin-bottom:calc(var(--foot) - var(--hd) * 50 / var(--u))}
+      .statement.mirror .statement-media .mo{margin-right:12cqw}
+      .statement-media .mo[data-scene="ask-phone"]{--u:339;--foot:calc((100cqh - var(--hd) * 1200 / var(--u)) / 2);margin-left:0;margin-right:8cqw}
+    }
+    @media(max-width:980px){
+      .hero-block{display:contents}
+      .hero-media{height:min(140vw,100svh - 73px)}
+      .statement-media,.statement.mirror .statement-media{width:100%;clip-path:none}
+      .statement.mirror .statement-text{max-width:none}
+      .statement .statement-text>p:not(.statement-sub),.statement .statement-en:has(+ .statement-sub){margin-bottom:24px}
+    }
   </style>
 </head>
 <body>
@@ -358,22 +390,30 @@
     <div class="hero-grid">
       <div class="split-text hero-text-pad">
         <div class="hero-topline">KIKU + FIT</div>
+        <div class="hero-block">
         <h1 class="reveal"><span>作る前に</span><span>目的を整える</span></h1>
         <p class="hero-lead reveal d1">
           <span>不安を抱えたまま</span>
           <span>作らなくていい</span>
           <br>
-          <span>まず、あなたが何をしたいかを聞く</span>
+          <span>まず、&#8288;あなたが何をしたいかを聞く</span>
           <span>そこから始める相談サービスです</span>
         </p>
         <div class="hero-side reveal d2">
           <div class="name-origin"><span>KIKU</span><span>+</span><span>FIT</span></div>
-          <p>まず聞く<br>あなたに合った提案をする<br>それが、KIKU FIT<br><br>スリーイーデザインが提供するサービスです</p>
+          <p>まず聞く<br>あなたに合った提案をする<br>それが、&#8288;KIKU FIT<br><br>スリーイーデザインが提供するサービスです</p>
+        </div>
+      <div class="hero-media">
+        <div class="mo" data-scene="hero-guide" style="--w:806;--h:1300">
+          <img class="mo-arm" src="images/motion/hero-guide/arm.webp" width="806" height="1300" alt="" style="transform-origin:45.45% 45.15%">
+          <img src="images/motion/hero-guide/torso.webp" width="806" height="1300" alt="手を差し出して案内する担当者">
+          <div class="mo-head" style="transform-origin:61.61% 30.45%">
+            <img src="images/motion/hero-guide/head.webp" width="806" height="1300" alt="">
+            <img class="mo-blink" src="images/motion/hero-guide/blink.webp" width="806" height="1300" alt="">
+          </div>
         </div>
       </div>
-      <div class="hero-media reveal d3">
-        <img class="photo-block" src="images/hero-portrait.jpg" alt="スリーイーデザイン担当者">
-        <div class="hero-media-fade"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -388,17 +428,17 @@
         <article class="process-item reveal">
           <div class="process-num">01</div>
           <h3>事前相談</h3>
-          <p>ホームページや印刷物、SNSなどの見積もりや提案を見ても、内容や違いがよく分からないことがあります。そんなときに一緒に内容を確認しながら、分からない部分や気になる点を整理して、納得できる状態にしていきます。</p>
+          <p>ホームページや印刷物、&#8288;SNSなどの見積もりや提案を見ても、&#8288;内容や違いがよく分からないことがあります。そんなときに一緒に内容を確認しながら、&#8288;分からない部分や気になる点を整理して、&#8288;納得できる状態にしていきます。</p>
         </article>
         <article class="process-item reveal d1">
           <div class="process-num">02</div>
           <h3>打ち合わせ支援</h3>
-          <p>制作会社や業者との打ち合わせで、何を確認すればいいのか分からなかったり、うまく質問できなかったりすることもあります。事前に聞きたいことや不安なことを整理して、打ち合わせで確認する内容や伝えることを分かりやすくまとめます。</p>
+          <p>制作会社や業者との打ち合わせで、&#8288;何を確認すればいいのか分からなかったり、&#8288;うまく質問できなかったりすることもあります。事前に聞きたいことや不安なことを整理して、&#8288;打ち合わせで確認する内容や伝えることを分かりやすくまとめます。</p>
         </article>
         <article class="process-item reveal d2">
           <div class="process-num">03</div>
           <h3>返信のアドバイス</h3>
-          <p>メールやLINEで返事をしたいけれど、どう伝えればいいか分からない。そんなときも一緒に考えます。相手から届いた内容を確認しながら、伝えたいことや確認したいことを整理して、分かりやすい言葉にまとめます。</p>
+          <p>メールやLINEで返事をしたいけれど、&#8288;どう伝えればいいか分からない。そんなときも一緒に考えます。相手から届いた内容を確認しながら、&#8288;伝えたいことや確認したいことを整理して、&#8288;分かりやすい言葉にまとめます。</p>
         </article>
       </div>
     </div>
@@ -407,13 +447,18 @@
         <div class="statement-text">
           <div class="statement-en reveal">ORGANIZE FIRST</div>
           <p class="reveal d1">提案より先に<br>状況を整理する</p>
-          <p class="statement-sub reveal d1">見積もりも、打ち合わせも、返信も<br>ひとりで抱え込まなくていい<br>聞いた内容をその場で整理し<br>次の一歩を一緒に考えます</p>
+          <p class="statement-sub reveal d1">見積もりも、&#8288;打ち合わせも、&#8288;返信も<br>ひとりで抱え込まなくていい<br>聞いた内容をその場で整理し<br>次の一歩を一緒に考えます</p>
           <small class="reveal d1">KIKU FIT</small>
         </div>
       </div>
-      <div class="statement-media reveal d2">
-        <img class="loose" src="images/imac-work.jpg" alt="打ち合わせ内容を整理する様子" loading="lazy">
-        <div class="statement-media-fade"></div>
+      <div class="statement-media">
+        <div class="mo" data-scene="organize-laptop" style="--w:1087;--h:1300">
+          <img src="images/motion/organize-laptop/torso.webp" width="1087" height="1300" alt="パソコンで内容を整理する担当者" loading="lazy">
+          <div class="mo-head" style="transform-origin:57.45% 33.76%">
+            <img src="images/motion/organize-laptop/head.webp" width="1087" height="1300" alt="" loading="lazy">
+            <img class="mo-blink" src="images/motion/organize-laptop/blink.webp" width="1087" height="1300" alt="" loading="lazy">
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -432,9 +477,9 @@
             <div class="case-title">わからない言葉を<br>聞いて整理します</div>
           </div>
           <div class="case-body">
-            <strong>家に例えると、分かりやすくなります。</strong>
-            <p>サーバーは土地、ドメインは住所、ホームページは建物です。</p>
-            <p>保守は、マンションでいう管理人のようなもの。何をどこまで管理しているのかを、一緒に確認します。</p>
+            <strong>家に例えると、&#8288;分かりやすくなります。</strong>
+            <p>サーバーは土地、&#8288;ドメインは住所、&#8288;ホームページは建物です。</p>
+            <p>保守は、&#8288;マンションでいう管理人のようなもの。何をどこまで管理しているのかを、&#8288;一緒に確認します。</p>
           </div>
         </article>
 
@@ -444,9 +489,9 @@
             <div class="case-title">見た目より先に<br>伝えたいことを聞きます</div>
           </div>
           <div class="case-body">
-            <strong>誰に、何を、どう伝えるのか？</strong>
-            <p>目的が曖昧なままでは、きれいに作っても機能しません。</p>
-            <p>話を聞いて整理した内容を、制作会社に伝える。そこから、伝わるデザインが生まれます。</p>
+            <strong>誰に、&#8288;何を、&#8288;どう伝えるのか？</strong>
+            <p>目的が曖昧なままでは、&#8288;きれいに作っても機能しません。</p>
+            <p>話を聞いて整理した内容を、&#8288;制作会社に伝える。そこから、&#8288;伝わるデザインが生まれます。</p>
           </div>
         </article>
 
@@ -456,9 +501,9 @@
             <div class="case-title">始める前に<br>目的を聞きます</div>
           </div>
           <div class="case-body">
-            <strong>集客なのか、採用なのか？</strong>
-            <p>目的によって発信する内容も、使う媒体も、続け方も変わります。</p>
-            <p>方法を決める前に、まず目的を聞きます。</p>
+            <strong>集客なのか、&#8288;採用なのか？</strong>
+            <p>目的によって発信する内容も、&#8288;使う媒体も、&#8288;続け方も変わります。</p>
+            <p>方法を決める前に、&#8288;まず目的を聞きます。</p>
           </div>
         </article>
       </div>
@@ -468,13 +513,19 @@
         <div class="statement-text">
           <div class="statement-en reveal">SEE THE DETAIL</div>
           <p class="reveal d1">きれいに撮る前に<br>何を見せたいかを整理する</p>
-          <p class="statement-sub reveal d1">メニューも、看板も、SNSも<br>雰囲気だけでは伝わりません<br>光や構図、仕上がりまで考えて<br>伝わる1枚に仕上げます</p>
+          <p class="statement-sub reveal d1">メニューも、&#8288;看板も、&#8288;SNSも<br>雰囲気だけでは伝わりません<br>光や構図、&#8288;仕上がりまで考えて<br>伝わる1枚に仕上げます</p>
           <small class="reveal d1">KIKU FIT</small>
         </div>
       </div>
-      <div class="statement-media reveal d2">
-        <img class="crop-top loose" src="images/food-shoot.jpg" alt="撮影の様子" loading="lazy">
-        <div class="statement-media-fade"></div>
+      <div class="statement-media">
+        <div class="mo" data-scene="detail-photo" style="--w:1115;--h:1300">
+          <img src="images/motion/detail-photo/torso.webp" width="1115" height="1300" alt="料理を撮影する担当者" loading="lazy">
+          <div class="mo-head" style="transform-origin:59.87% 30.23%">
+            <img src="images/motion/detail-photo/head.webp" width="1115" height="1300" alt="" loading="lazy">
+            <img class="mo-blink" src="images/motion/detail-photo/blink.webp" width="1115" height="1300" alt="" loading="lazy">
+          </div>
+          <img class="mo-arm" src="images/motion/detail-photo/arm.webp" width="1115" height="1300" alt="" loading="lazy" style="transform-origin:35.33% 28.92%">
+        </div>
       </div>
     </div>
   </section>
@@ -490,17 +541,17 @@
         <article class="point reveal">
           <span>01</span>
           <h3>見積もりの内容が<br>分からない</h3>
-          <p>サーバー、ドメイン、保守、制作費。何にいくらかかっているのか、一緒に整理します。保守は、マンションの管理人のようなもの。契約はあっても、機能していないこともあります。</p>
+          <p>サーバー、&#8288;ドメイン、&#8288;保守、&#8288;制作費。何にいくらかかっているのか、&#8288;一緒に整理します。保守は、&#8288;マンションの管理人のようなもの。契約はあっても、&#8288;機能していないこともあります。</p>
         </article>
         <article class="point reveal d1">
           <span>02</span>
           <h3>説明を聞いても<br>よく分からない</h3>
-          <p>インターネット上にホームページを作ります。これでは、道に家を建てますと言っているのと同じです。サーバーは土地、ドメインは住所。役割まで分かる言葉で説明します。</p>
+          <p>インターネット上にホームページを作ります。これでは、&#8288;道に家を建てますと言っているのと同じです。サーバーは土地、&#8288;ドメインは住所。役割まで分かる言葉で説明します。</p>
         </article>
         <article class="point reveal d2">
           <span>03</span>
           <h3>何をすればいいか<br>分からない</h3>
-          <p>まずは、何をしたいのかをお聞きします。ホームページやSNSにこだわらず、今の状況や予算、目的に合った方法を一緒に考えます。</p>
+          <p>まずは、&#8288;何をしたいのかをお聞きします。ホームページやSNSにこだわらず、&#8288;今の状況や予算、&#8288;目的に合った方法を一緒に考えます。</p>
         </article>
       </div>
     </div>
@@ -511,13 +562,19 @@
       <div class="statement-text">
         <div class="statement-en reveal">LISTEN FIRST</div>
         <p class="reveal d1" data-ink>何を作りますかより先に<br>何をしたいですかを聞く</p>
-        <p class="statement-sub reveal d1" data-ink>ホームページも、デザインも、SNSも<br>伝わらない言葉を、伝わる言葉に<br>発注する側と制作会社の間に立って<br>内容を整理します</p>
+        <p class="statement-sub reveal d1" data-ink>ホームページも、&#8288;デザインも、&#8288;SNSも<br>伝わらない言葉を、&#8288;伝わる言葉に<br>発注する側と制作会社の間に立って<br>内容を整理します</p>
         <small class="reveal d1">KIKU FIT</small>
       </div>
     </div>
-    <div class="statement-media reveal d2">
-      <img class="loose" src="images/statement-listen.jpg" alt="話を聞いてメモを取る様子" loading="lazy">
-      <div class="statement-media-fade"></div>
+    <div class="statement-media">
+      <div class="mo" data-scene="listen-notes" style="--w:838;--h:1300">
+        <img src="images/motion/listen-notes/torso.webp" width="838" height="1300" alt="話を聞いてメモを取る担当者" loading="lazy">
+        <div class="mo-head" style="transform-origin:54.49% 33.68%">
+          <img src="images/motion/listen-notes/head.webp" width="838" height="1300" alt="" loading="lazy">
+          <img class="mo-blink" src="images/motion/listen-notes/blink.webp" width="838" height="1300" alt="" loading="lazy">
+        </div>
+        <img class="mo-arm" src="images/motion/listen-notes/arm.webp" width="838" height="1300" alt="" loading="lazy" style="transform-origin:29.18% 46.42%">
+      </div>
     </div>
   </section>
 
@@ -530,22 +587,22 @@
 
       <div class="qa-tabs" role="tablist">
         <button type="button" class="qa-tab reveal is-active" data-tab="1" role="tab" aria-selected="true">
-          <span class="qa-tab-num">01</span>ホームページ、作ったままでいいの？
+          <span class="qa-tab-num">01</span>ホームページ、&#8288;作ったままでいいの？
         </button>
         <button type="button" class="qa-tab reveal d1" data-tab="2" role="tab" aria-selected="false">
-          <span class="qa-tab-num">02</span>そのロゴ、どんな意味がある？
+          <span class="qa-tab-num">02</span>そのロゴ、&#8288;どんな意味がある？
         </button>
         <button type="button" class="qa-tab reveal d2" data-tab="3" role="tab" aria-selected="false">
           <span class="qa-tab-num">03</span>ネットがつながらない！どうしたらいい？
         </button>
         <button type="button" class="qa-tab reveal d3" data-tab="4" role="tab" aria-selected="false">
-          <span class="qa-tab-num">04</span>このロゴ、どこかおかしくない？
+          <span class="qa-tab-num">04</span>このロゴ、&#8288;どこかおかしくない？
         </button>
         <button type="button" class="qa-tab reveal d4" data-tab="5" role="tab" aria-selected="false">
-          <span class="qa-tab-num">05</span>大きな看板、iPhoneの写真で大丈夫？
+          <span class="qa-tab-num">05</span>大きな看板、&#8288;iPhoneの写真で大丈夫？
         </button>
         <button type="button" class="qa-tab reveal d5" data-tab="6" role="tab" aria-selected="false">
-          <span class="qa-tab-num">06</span>AIで作ったロゴ、そのまま使える？
+          <span class="qa-tab-num">06</span>AIで作ったロゴ、&#8288;そのまま使える？
         </button>
       </div>
 
@@ -620,7 +677,7 @@
             <div class="qa-line qa-a">
               <span class="qa-icon qa-icon-a"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 5h16v11H9l-4 4v-4H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
               <p class="qa-label">A.</p>
-              <p class="qa-text">一度、作った方に<br>コンセプトを確認してみては<br>どうですか？</p>
+              <p class="qa-text">一度、&#8288;作った方に<br>コンセプトを確認してみては<br>どうですか？</p>
             </div>
             <div class="qa-line qa-q">
               <span class="qa-icon qa-icon-q"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 5h16v11H9l-4 4v-4H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
@@ -894,13 +951,18 @@
     <div class="wrap">
       <div class="statement-text">
         <div class="statement-en reveal">JUST ASK</div>
-        <p class="statement-sub reveal d1">聞くだけでも大丈夫です<br>まずは、お気軽にご連絡ください</p>
+        <p class="statement-sub reveal d1">聞くだけでも大丈夫です<br>まずは、&#8288;お気軽にご連絡ください</p>
         <small class="reveal d1">KIKU FIT</small>
       </div>
     </div>
-    <div class="statement-media reveal d2">
-      <img class="crop-top zoom-tight" src="images/phone-call.jpg" alt="電話で相談を受ける様子" loading="lazy">
-      <div class="statement-media-fade"></div>
+    <div class="statement-media">
+      <div class="mo" data-scene="ask-phone" style="--w:757;--h:1300">
+        <img class="mo-arm" src="images/motion/ask-phone/arm.webp" width="757" height="1300" alt="" loading="lazy" style="transform-origin:48.10% 45.23%">
+        <div class="mo-head" style="transform-origin:64.15% 29.21%">
+          <img src="images/motion/ask-phone/head.webp" width="757" height="1300" alt="電話で相談を受ける担当者" loading="lazy">
+          <img class="mo-blink" src="images/motion/ask-phone/blink.webp" width="757" height="1300" alt="" loading="lazy">
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1166,7 +1228,7 @@
       items.push(it);
     }
   });
-  slice(document.querySelectorAll('.hero-media img, .statement-media img')).forEach(function(img){
+  slice(document.querySelectorAll('.hero-media img:not(.mo img), .statement-media img:not(.mo img)')).forEach(function(img){
     var src = img.getAttribute('src');
     var isHero = !!img.closest('.hero');
     var soft = /food-shoot|statement-listen/.test(src);
@@ -1294,6 +1356,65 @@
       var panel = document.querySelector('.qa-panel[data-panel="' + id + '"]');
       if(panel){ panel.classList.add('is-active'); }
     });
+  });
+})();
+// ===== 動くイラスト：spec.json の式（deg はCSSの時計回りが正、dy はキャンバスpx） =====
+(function(){
+  var PI = Math.PI, sin = Math.sin;
+  var sq = function(x){ return sin(x) * sin(x); };
+  var wave = function(t){ return -(2 - 11 * sq(PI * t / 2.8)); };
+  // loop：まばたきの時刻表を繰り返す長さ（秒）
+  var SCENES = {
+    'hero-guide': { loop: 8.4, blink: [1.2, 3.6, 4.0, 6.4], arm: wave,
+      head: function(t){ return [-(1.5 * sin(2 * PI * (t - .2) / 2.8)), 4 * sq(PI * t / 2.8)]; } },
+    'organize-laptop': { loop: 8.4, blink: [1.4, 3.9, 6.3, 6.7],
+      head: function(t){ return [-(1.2 * sin(2 * PI * (t - .3) / 4.2)), 3 * sq(PI * t / 4.2)]; } },
+    'detail-photo': { loop: 8, blink: [2, 4, 6],
+      arm: function(t){ var d = t % 4 - 2; return 4.5 * (d < -.12 || d > .35 ? 0 : d < 0 ? 1 + d / .12 : 1 - d / .35); } },
+    'listen-notes': { loop: 9.2, blink: [1.6, 4.1, 6.9, 7.3],
+      head: function(t){ var u = t % 4.6 / 4.6; return [-(.8 * sin(2 * PI * (t - .3) / 4.6)), u < .625 ? 4 * sq(PI * Math.min(1, u * 1.6)) : 0]; },
+      arm: function(t){ return -(1.6 * sin(2 * PI * t / .9) * (.5 + .5 * sin(2 * PI * t / 4.6))); } },
+    'ask-phone': { loop: 8.4, blink: [1.4, 3.8, 6.2, 6.6], arm: wave }
+  };
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // 静止画のまま
+
+  function draw(m){
+    var c = m.cfg, t = m.t;
+    if(c.arm) m.arm.style.transform = 'rotate(' + c.arm(t).toFixed(3) + 'deg)';
+    if(c.head){ var h = c.head(t); m.head.style.transform = 'translateY(' + (h[1] / m.H * 100).toFixed(4) + '%) rotate(' + h[0].toFixed(3) + 'deg)'; }
+    var tl = t % c.loop, o = 0;
+    c.blink.forEach(function(b){ o = Math.max(o, 1 - Math.abs(tl - b) / .1); });
+    m.blink.style.opacity = Math.min(1, o * 1.6).toFixed(2);
+  }
+  function tick(m, ts){
+    if(m.last !== null) m.t += Math.min(.1, (ts - m.last) / 1000);
+    m.last = ts;
+    draw(m);
+    m.raf = requestAnimationFrame(function(n){ tick(m, n); });
+  }
+  function sync(m){
+    if(m.on && m.ready && !m.raf){ m.last = null; m.raf = requestAnimationFrame(function(n){ tick(m, n); }); }
+    if(!m.on && m.raf){ cancelAnimationFrame(m.raf); m.raf = 0; }
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var m = en.target._mo2;
+      m.on = en.isIntersecting;
+      if(m.on && !m.asked){
+        m.asked = true;
+        // 全レイヤーが揃ってから登場（部品だけ先に見えるのを防ぐ）
+        Promise.all(m.imgs.map(function(i){ return i.decode().catch(function(){}); })).then(function(){
+          m.ready = true; m.el.classList.add('mo-in'); sync(m);
+        });
+      }
+      sync(m);
+    });
+  }, { threshold: .1 });
+  Array.prototype.forEach.call(document.querySelectorAll('.mo'), function(el){
+    el._mo2 = { el: el, cfg: SCENES[el.getAttribute('data-scene')], H: +el.style.getPropertyValue('--h'), imgs: Array.prototype.slice.call(el.querySelectorAll('img')),
+      head: el.querySelector('.mo-head'), arm: el.querySelector('.mo-arm'), blink: el.querySelector('.mo-blink'), t: 0, last: null, raf: 0, on: false, ready: false, asked: false };
+    el.classList.add('mo-wait');
+    io.observe(el);
   });
 })();
 </script>
