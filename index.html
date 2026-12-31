@@ -348,9 +348,9 @@
     .statement.mirror .statement-media{clip-path:polygon(0% 0%,100% 0%,86% 100%,0% 100%)}
     .statement.mirror .statement-text{max-width:min(600px,50%)}
     .mo{position:relative;width:min(92cqw,94cqh * var(--w) / var(--h));aspect-ratio:var(--w) / var(--h);margin-bottom:1cqh}
-    /* トップ：--v は頭の先〜足元の高さ。画像の上下の透明余白（1300px中 各50px）を差し引いて、上下12pxの余白で収める */
+    /* トップ：--v は頭の先〜足元の高さ。画像の上下の透明余白（1481px中 各50px）を差し引いて、上下12pxの余白で収める */
     .hero-media{place-items:start center}
-    .hero-media .mo{--v:calc(min(100cqh,100svh - 73px) - 24px);width:calc(var(--v) * var(--w) / 1200);margin:calc(12px - var(--v) * 50 / 1200) 0 0}
+    .hero-media .mo{--v:calc(min(100cqh,100svh - 73px) - 24px);width:calc(var(--v) * var(--w) / 1381);margin:calc(12px - var(--v) * 50 / 1381) 0 0}
     .mo-head,.mo .mo-head img,.mo>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
     .mo .mo-blink{opacity:0}
     .mo.mo-wait{opacity:0;transform:translateY(2%)}
@@ -359,13 +359,16 @@
       /* トップ：文字のかたまり（.hero-block）の1行目の上端〜最終行の下端に、頭の先〜足元を合わせる */
       .hero-block{position:relative}
       .hero-media{position:absolute;top:calc(clamp(48px,6vw,84px) * .064);bottom:7px;left:calc(100% + 64px);width:calc(100vw - 100% - 64px - max(28px,calc((100vw - 1180px)/2)));margin:0;overflow:visible}
-      .hero-media .mo{--v:100cqh;margin-top:calc(var(--v) * -50 / 1200)}
+      .hero-media .mo{--v:100cqh;margin-top:calc(var(--v) * -50 / 1381)}
       .statement-media .mo{margin-left:10cqw}
       .statement.mirror .statement-media .mo{margin-left:0;margin-right:10cqw}
       /* 4か所の人物の大きさを統一：--hd は頭の幅、--u は原寸での頭の幅、--foot は足元の余白（画像下端の透明余白50pxを差し引く。見出しが2行になり枠が高くなる広い画面では80pxまで広げる） */
-      .statement-media .mo{--u:380;--hd:min(166px,28cqw);--foot:clamp(40px,100cqh - 649px,80px);width:calc(var(--hd) * var(--w) / var(--u));margin-bottom:calc(var(--foot) - var(--hd) * 50 / var(--u))}
+      .statement-media .mo{--hd:min(166px,28cqw);--foot:clamp(40px,100cqh - 649px,80px);width:calc(var(--hd) * var(--w) / var(--u));margin-bottom:calc(var(--foot) - var(--hd) * 50 / var(--u))}
       .statement.mirror .statement-media .mo{margin-right:12cqw}
-      .statement-media .mo[data-scene="ask-phone"]{--u:339;--foot:calc((100cqh - var(--hd) * 1200 / var(--u)) / 2);margin-left:0;margin-right:8cqw}
+      .statement-media .mo[data-scene="organize-laptop"]{--u:363}
+      .statement-media .mo[data-scene="detail-photo"]{--u:401}
+      .statement-media .mo[data-scene="listen-notes"]{--u:366}
+      .statement-media .mo[data-scene="ask-phone"]{--u:389;--foot:calc((100cqh - var(--hd) * 1384 / var(--u)) / 2);margin-left:0;margin-right:8cqw}
     }
     @media(max-width:980px){
       .hero-block{display:contents}
@@ -407,15 +410,14 @@
           <p>まず聞く<br>あなたに合った提案をする<br>それが、&#8288;KIKU FIT<br><br>スリーイーデザインが提供するサービスです</p>
         </div>
       <div class="hero-media">
-        <div class="mo" data-scene="hero-guide" style="--w:806;--h:1300">
-          <img class="mo-arm" src="images/motion/hero-guide/arm.webp" width="806" height="1300" alt="" style="transform-origin:45.45% 45.15%">
-          <img src="images/motion/hero-guide/torso.webp" width="806" height="1300" alt="手を差し出して案内する担当者">
-          <div class="mo-head" style="transform-origin:61.61% 30.45%">
-            <img src="images/motion/hero-guide/head.webp" width="806" height="1300" alt="" style="clip-path:polygon(0% 0%,100% 0%,100% 27.77%,69.85% 27.77%,70.1% 28%,69.85% 28.23%,69.54% 28.46%,69.35% 28.6%,61.04% 28.6%,60.67% 28.75%,56.45% 28.75%,56.08% 28.6%,0% 28.6%)">
-            <img class="mo-blink" src="images/motion/hero-guide/blink.webp" width="806" height="1300" alt="">
+        <div class="mo" data-scene="hero-guide" style="--w:911;--h:1481">
+          <img class="mo-arm" src="images/motion/hero-guide/arm.webp" width="911" height="1481" alt="" style="transform-origin:39.14% 45.10%">
+          <img src="images/motion/hero-guide/torso.webp" width="911" height="1481" alt="手を差し出して案内する担当者">
+          <div class="mo-head" style="transform-origin:61.89% 30.18%">
+            <img src="images/motion/hero-guide/head.webp" width="911" height="1481" alt="">
+            <img class="mo-blink" src="images/motion/hero-guide/blink.webp" width="911" height="1481" alt="">
           </div>
-          <img src="images/motion/hero-guide/torso.webp" width="806" height="1300" alt="" aria-hidden="true" style="clip-path:polygon(53.1% 28.92%,54.34% 28.88%,54.84% 29.08%,54.96% 29.38%,55.21% 29.77%,55.71% 30.15%,56.58% 30.62%,58.31% 30.92%,60.79% 30.92%,62.66% 30.54%,64.52% 30.08%,66% 29.62%,67.25% 29.23%,68.49% 28.77%,69.23% 28.31%,70.84% 28.38%,71.71% 28.69%,72.58% 29.08%,73.2% 29.54%,73.2% 31.69%,53.1% 31.69%)">
-          <img src="images/motion/hero-guide/head.webp" width="806" height="1300" alt="" aria-hidden="true" style="clip-path:polygon(70.22% 27.79%,69.8% 27.79%,69.64% 27.66%,69.52% 27.52%,69.33% 27.23%,69.11% 27.23%,69.11% 27.69%,69.11% 28.23%,69.04% 28.46%,68.8% 28.69%,68.49% 28.92%,68.49% 29.23%,75.68% 29.23%,75.68% 27.77%)">
+          <img src="images/motion/hero-guide/collar.webp" width="911" height="1481" alt="" aria-hidden="true">
         </div>
       </div>
         </div>
@@ -457,14 +459,13 @@
         </div>
       </div>
       <div class="statement-media">
-        <div class="mo" data-scene="organize-laptop" style="--w:1087;--h:1300">
-          <img src="images/motion/organize-laptop/torso.webp" width="1087" height="1300" alt="パソコンで内容を整理する担当者" loading="lazy">
-          <div class="mo-head" style="transform-origin:57.45% 33.76%">
-            <img src="images/motion/organize-laptop/head.webp" width="1087" height="1300" alt="" loading="lazy" style="clip-path:polygon(0% 0%,100% 0%,100% 30.08%,63.66% 30.08%,63.85% 30.35%,63.66% 30.62%,63.48% 30.85%,63.2% 31.08%,63.02% 31.31%,62.74% 31.54%,62.42% 31.77%,62.05% 32%,61.68% 32.23%,61.32% 32.46%,60.81% 32.69%,60.35% 32.88%,52.71% 32.88%,52.25% 32.46%,51.98% 32%,51.89% 31.35%,0% 31.35%)">
-            <img class="mo-blink" src="images/motion/organize-laptop/blink.webp" width="1087" height="1300" alt="" loading="lazy">
+        <div class="mo" data-scene="organize-laptop" style="--w:1047;--h:1251">
+          <img src="images/motion/organize-laptop/torso.webp" width="1047" height="1251" alt="パソコンで内容を整理する担当者" loading="lazy">
+          <div class="mo-head" style="transform-origin:57.44% 33.85%">
+            <img src="images/motion/organize-laptop/head.webp" width="1047" height="1251" alt="" loading="lazy">
+            <img class="mo-blink" src="images/motion/organize-laptop/blink.webp" width="1047" height="1251" alt="" loading="lazy">
           </div>
-          <img src="images/motion/organize-laptop/torso.webp" width="1087" height="1300" alt="" aria-hidden="true" loading="lazy" style="clip-path:polygon(49.68% 32.46%,52.53% 32.46%,52.81% 32.69%,53.17% 32.92%,53.63% 33.15%,54.37% 33.46%,55.38% 33.69%,57.04% 33.69%,58.23% 33.42%,59.25% 33.15%,59.8% 32.92%,60.44% 32.69%,60.9% 32.46%,64.4% 32.46%,64.4% 35%,49.68% 35%)">
-          <img src="images/motion/organize-laptop/head.webp" width="1087" height="1300" alt="" aria-hidden="true" loading="lazy" style="clip-path:polygon(46% 31.35%,51.98% 31.35%,52.35% 31.42%,52.53% 32%,52.81% 32.46%,53.08% 33%,52.99% 33.31%,59.61% 33.31%,59.61% 33%,60.44% 32.69%,60.9% 32.46%,61.27% 32.23%,61.64% 32%,62.01% 31.77%,62.37% 31.54%,62.65% 31.31%,62.83% 31.08%,63.11% 30.85%,63.02% 30.62%,62.88% 29.85%,62.83% 29%,63.05% 29%,63.15% 29.38%,63.19% 29.77%,63.29% 29.98%,63.85% 30%,73.6% 30%,73.6% 33.85%,46% 33.85%)">
+          <img src="images/motion/organize-laptop/collar.webp" width="1047" height="1251" alt="" aria-hidden="true" loading="lazy">
         </div>
       </div>
     </div>
@@ -525,13 +526,12 @@
         </div>
       </div>
       <div class="statement-media">
-        <div class="mo" data-scene="detail-photo" style="--w:1115;--h:1300">
-          <img src="images/motion/detail-photo/torso.webp" width="1115" height="1300" alt="料理を撮影する担当者" loading="lazy">
-          <div class="mo-head" style="transform-origin:59.87% 30.23%">
-            <img src="images/motion/detail-photo/head.webp" width="1115" height="1300" alt="" loading="lazy">
-            <img class="mo-blink" src="images/motion/detail-photo/blink.webp" width="1115" height="1300" alt="" loading="lazy">
+        <div class="mo" data-scene="detail-photo" style="--w:1171;--h:1367">
+          <img src="images/motion/detail-photo/torso.webp" width="1171" height="1367" alt="料理を撮影する担当者" loading="lazy">
+          <div class="mo-head">
+            <img class="mo-blink" src="images/motion/detail-photo/blink.webp" width="1171" height="1367" alt="" loading="lazy">
           </div>
-          <img class="mo-arm" src="images/motion/detail-photo/arm.webp" width="1115" height="1300" alt="" loading="lazy" style="transform-origin:35.33% 28.92%">
+          <img class="mo-arm" src="images/motion/detail-photo/arm.webp" width="1171" height="1367" alt="" loading="lazy" style="transform-origin:35.20% 28.82%">
         </div>
       </div>
     </div>
@@ -574,15 +574,14 @@
       </div>
     </div>
     <div class="statement-media">
-      <div class="mo" data-scene="listen-notes" style="--w:838;--h:1300">
-        <img src="images/motion/listen-notes/torso.webp" width="838" height="1300" alt="話を聞いてメモを取る担当者" loading="lazy">
-        <div class="mo-head" style="transform-origin:54.49% 33.68%">
-          <img src="images/motion/listen-notes/head.webp" width="838" height="1300" alt="" loading="lazy" style="clip-path:polygon(0% 0%,100% 0%,100% 29.85%,62.21% 29.85%,62.27% 30.54%,62.65% 31.08%,62.77% 31.31%,62.53% 31.54%,62.23% 31.77%,61.81% 32%,61.46% 32.23%,61.1% 32.46%,60.68% 32.69%,60.14% 32.96%,47.14% 32.96%,46.96% 32.62%,46.96% 31.69%,0% 31.69%)">
-          <img class="mo-blink" src="images/motion/listen-notes/blink.webp" width="838" height="1300" alt="" loading="lazy">
+      <div class="mo" data-scene="listen-notes" style="--w:813;--h:1260">
+        <img src="images/motion/listen-notes/torso.webp" width="813" height="1260" alt="話を聞いてメモを取る担当者" loading="lazy">
+        <div class="mo-head" style="transform-origin:54.50% 33.70%">
+          <img src="images/motion/listen-notes/head.webp" width="813" height="1260" alt="" loading="lazy">
+          <img class="mo-blink" src="images/motion/listen-notes/blink.webp" width="813" height="1260" alt="" loading="lazy">
         </div>
-        <img src="images/motion/listen-notes/torso.webp" width="838" height="1300" alt="" aria-hidden="true" loading="lazy" style="clip-path:polygon(43.56% 32.54%,47.37% 32.54%,47.49% 32.77%,47.67% 33%,47.97% 33.31%,48.33% 33.62%,48.93% 33.92%,49.88% 34.23%,52.51% 34.54%,55.13% 34.23%,57.04% 33.85%,58.23% 33.46%,59.19% 33.08%,60.02% 32.77%,60.62% 32.54%,65.04% 32.54%,65.04% 35.77%,43.56% 35.77%)">
-        <img src="images/motion/listen-notes/head.webp" width="838" height="1300" alt="" aria-hidden="true" loading="lazy" style="clip-path:polygon(39.38% 31.69%,47.32% 31.69%,47.37% 32.46%,47.67% 33%,47.73% 33.38%,59.31% 33.38%,59.55% 33%,60.5% 32.62%,61.1% 32.23%,61.46% 32%,61.81% 31.77%,62.11% 31.54%,62.11% 31.08%,61.99% 30.54%,61.91% 29.77%,76.37% 29.77%,76.37% 33.85%,39.38% 33.85%)">
-        <img class="mo-arm" src="images/motion/listen-notes/arm.webp" width="838" height="1300" alt="" loading="lazy" style="transform-origin:29.18% 46.42%">
+        <img src="images/motion/listen-notes/collar.webp" width="813" height="1260" alt="" aria-hidden="true" loading="lazy">
+        <img class="mo-arm" src="images/motion/listen-notes/arm.webp" width="813" height="1260" alt="" loading="lazy" style="transform-origin:30.15% 48.30%">
       </div>
     </div>
   </section>
@@ -965,11 +964,11 @@
       </div>
     </div>
     <div class="statement-media">
-      <div class="mo" data-scene="ask-phone" style="--w:757;--h:1300">
-        <img class="mo-arm" src="images/motion/ask-phone/arm.webp" width="757" height="1300" alt="" loading="lazy" style="transform-origin:48.10% 45.23%">
-        <div class="mo-head" style="transform-origin:64.15% 29.21%">
-          <img src="images/motion/ask-phone/head.webp" width="757" height="1300" alt="電話で相談を受ける担当者" loading="lazy">
-          <img class="mo-blink" src="images/motion/ask-phone/blink.webp" width="757" height="1300" alt="" loading="lazy">
+      <div class="mo" data-scene="ask-phone" style="--w:857;--h:1483">
+        <img class="mo-arm" src="images/motion/ask-phone/arm.webp" width="857" height="1483" alt="" loading="lazy" style="transform-origin:41.66% 45.17%">
+        <div class="mo-head">
+          <img src="images/motion/ask-phone/head.webp" width="857" height="1483" alt="電話で相談を受ける担当者" loading="lazy">
+          <img class="mo-blink" src="images/motion/ask-phone/blink.webp" width="857" height="1483" alt="" loading="lazy">
         </div>
       </div>
     </div>
@@ -1375,13 +1374,13 @@
   // loop：まばたきの時刻表を繰り返す長さ（秒）
   var SCENES = {
     'hero-guide': { loop: 8.4, blink: [1.2, 3.6, 4.0, 6.4], arm: wave,
-      head: function(t){ return [-(1.5 * sin(2 * PI * (t - .2) / 2.8)), 4 * sq(PI * t / 2.8)]; } },
+      head: function(t){ return [-(1.5 * sin(2 * PI * (t - .2) / 2.8)), 4 * 389 / 339 * sq(PI * t / 2.8)]; } },
     'organize-laptop': { loop: 8.4, blink: [1.4, 3.9, 6.3, 6.7],
-      head: function(t){ return [-(1.2 * sin(2 * PI * (t - .3) / 4.2)), 3 * sq(PI * t / 4.2)]; } },
+      head: function(t){ return [-(1.2 * sin(2 * PI * (t - .3) / 4.2)), 3 * 363 / 378 * sq(PI * t / 4.2)]; } },
     'detail-photo': { loop: 8, blink: [2, 4, 6],
       arm: function(t){ var d = t % 4 - 2; return 4.5 * (d < -.12 || d > .35 ? 0 : d < 0 ? 1 + d / .12 : 1 - d / .35); } },
     'listen-notes': { loop: 9.2, blink: [1.6, 4.1, 6.9, 7.3],
-      head: function(t){ var u = t % 4.6 / 4.6; return [-(.8 * sin(2 * PI * (t - .3) / 4.6)), u < .625 ? 4 * sq(PI * Math.min(1, u * 1.6)) : 0]; },
+      head: function(t){ var u = t % 4.6 / 4.6; return [-(.8 * sin(2 * PI * (t - .3) / 4.6)), u < .625 ? 4 * 366 / 379 * sq(PI * Math.min(1, u * 1.6)) : 0]; },
       arm: function(t){ return -(1.6 * sin(2 * PI * t / .9) * (.5 + .5 * sin(2 * PI * t / 4.6))); } },
     'ask-phone': { loop: 8.4, blink: [1.4, 3.8, 6.2, 6.6], arm: wave }
   };
